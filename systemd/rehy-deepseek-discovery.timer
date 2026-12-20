@@ -1,0 +1,10 @@
+[Unit]
+Description=Run Rehy DeepSeek discovery daily
+
+[Timer]
+OnCalendar=*-*-* 10:00:00 Europe/Moscow
+Persistent=true
+Unit=rehy-deepseek-discovery.service
+
+[Install]
+WantedBy=timers.target

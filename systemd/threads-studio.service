@@ -1,0 +1,14 @@
+[Unit]
+Description=Rehy Threads studio team job
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/threads-studio
+EnvironmentFile=/opt/threads-studio/secrets.env
+ExecStart=/usr/bin/python3 /opt/threads-studio/studio.py scheduled
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/threads-studio

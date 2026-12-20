@@ -1,0 +1,16 @@
+[Unit]
+Description=Search public Threads posts for Rehy outreach
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/threads-studio
+Environment=PYTHONPATH=/opt/rehy-telegram-reader
+ExecStart=/usr/bin/python3 -u /opt/threads-studio/outreach.py
+TimeoutStartSec=420
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/threads-studio

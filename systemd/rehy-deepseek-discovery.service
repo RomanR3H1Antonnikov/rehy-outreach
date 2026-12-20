@@ -1,0 +1,16 @@
+[Unit]
+Description=Discover public project sources with DeepSeek Search
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/rehy-telegram-reader
+ExecStart=/opt/rehy-telegram-reader/.venv/bin/python /opt/rehy-telegram-reader/deepseek_discovery.py --start
+TimeoutStartSec=270
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/rehy-telegram-reader

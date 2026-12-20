@@ -1,0 +1,22 @@
+[Unit]
+Description=Rehy public project shortlist for founders
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=900
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/rehy-telegram-reader
+EnvironmentFile=/opt/rehy-telegram-reader/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/rehy-telegram-reader/.venv/bin/python /opt/rehy-telegram-reader/founder_digest.py
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/rehy-telegram-reader
+TimeoutStartSec=180
+Restart=on-failure
+RestartSec=90

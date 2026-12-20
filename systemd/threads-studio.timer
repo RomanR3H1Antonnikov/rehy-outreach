@@ -1,0 +1,27 @@
+[Unit]
+Description=Rehy Threads studio team schedule
+
+[Timer]
+OnCalendar=*-*-* 07:30:00 Europe/Moscow
+OnCalendar=*-*-* 08:00:00 Europe/Moscow
+OnCalendar=*-*-* 08:35:00 Europe/Moscow
+OnCalendar=*-*-* 09:00:00 Europe/Moscow
+OnCalendar=*-*-* 11:00:00 Europe/Moscow
+OnCalendar=*-*-* 12:00:00 Europe/Moscow
+OnCalendar=*-*-* 13:00:00 Europe/Moscow
+OnCalendar=*-*-* 16:00:00 Europe/Moscow
+OnCalendar=*-*-* 17:00:00 Europe/Moscow
+OnCalendar=*-*-* 19:00:00 Europe/Moscow
+OnCalendar=*-*-* 09:20:00 Europe/Moscow
+OnCalendar=*-*-* 11:20:00 Europe/Moscow
+OnCalendar=*-*-* 13:20:00 Europe/Moscow
+OnCalendar=*-*-* 16:20:00 Europe/Moscow
+OnCalendar=*-*-* 19:20:00 Europe/Moscow
+OnCalendar=*-*-* 20:30:00 Europe/Moscow
+OnCalendar=*-*-* 21:00:00 Europe/Moscow
+Persistent=false
+AccuracySec=1s
+Unit=threads-studio.service
+
+[Install]
+WantedBy=timers.target

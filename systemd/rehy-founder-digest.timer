@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Rehy project sources every 15 minutes
+
+[Timer]
+OnCalendar=*-*-* *:00/15:00
+Persistent=true
+RandomizedDelaySec=20
+
+[Install]
+WantedBy=timers.target

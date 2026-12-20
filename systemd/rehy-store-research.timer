@@ -1,0 +1,11 @@
+[Unit]
+Description=Find retailer requests twice a day
+
+[Timer]
+OnCalendar=*-*-* 11:30:00 Europe/Moscow
+OnCalendar=*-*-* 17:30:00 Europe/Moscow
+Persistent=true
+Unit=rehy-store-research.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,10 @@
+[Unit]
+Description=Search Threads for Rehy projects hourly
+
+[Timer]
+OnCalendar=*-*-* *:10:00
+Persistent=true
+Unit=rehy-threads-outreach.service
+
+[Install]
+WantedBy=timers.target

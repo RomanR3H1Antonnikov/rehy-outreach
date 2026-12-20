@@ -1,0 +1,16 @@
+[Unit]
+Description=Find current retailer requests for digital contractors
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/rehy-telegram-reader
+ExecStart=/opt/rehy-telegram-reader/.venv/bin/python -u /opt/rehy-telegram-reader/store_invitations.py
+TimeoutStartSec=600
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/rehy-telegram-reader
+ProtectHome=yes

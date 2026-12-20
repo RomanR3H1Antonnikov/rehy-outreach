@@ -1,0 +1,19 @@
+[Unit]
+Description=Rehy Threads studio Telegram manager
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/threads-studio
+EnvironmentFile=/opt/threads-studio/secrets.env
+ExecStart=/usr/bin/python3 /opt/threads-studio/studio.py manager
+Restart=on-failure
+RestartSec=15
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/threads-studio
+
+[Install]
+WantedBy=multi-user.target
